@@ -145,13 +145,26 @@
 
         /* --- Hero Section (Promessa) --- */
         #hero {
-            /* ATENÇÃO: Substitua a URL pela sua imagem profissional de alta qualidade */
-            background: url('https://images.unsplash.com/photo-1600375009998-605564789b37?q=80&w=2070&auto=format&fit=crop') center center/cover no-repeat;
             color: var(--white);
             text-align: center;
             padding: 150px 0;
             position: relative;
+            overflow: hidden; /* Garante que o vídeo não saia da seção */
         }
+
+        #hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: -100; /* Coloca o vídeo bem para trás */
+            object-fit: cover; /* Garante que o vídeo cubra todo o espaço */
+        }
+
 
         #hero::before {
             content: '';
@@ -161,6 +174,7 @@
             right: 0;
             bottom: 0;
             background-color: rgba(0, 0, 0, 0.65); /* Overlay escuro para legibilidade */
+            z-index: -1; /* Fica entre o vídeo e o conteúdo */
         }
 
         .hero-content {
@@ -513,6 +527,10 @@
     </header>
 
     <section id="hero">
+        <video autoplay muted loop id="hero-video">
+            <source src="https://firebasestorage.googleapis.com/v0/b/platamais.firebasestorage.app/o/giulia%2FDesign%20sem%20nome%20(5).mp4?alt=media&token=403db3c6-3c8f-45a8-8f5b-537260f56f20" type="video/mp4">
+            Seu navegador não suporta a tag de vídeo.
+        </video>
         <div class="container hero-content">
             <h1>Domine as Técnicas Avançadas e Torne-se uma <span class="highlight">Manicure Expert</span></h1>
             <p>Transforme sua paixão em uma carreira altamente lucrativa. O curso online mais completo para quem deseja se destacar no mercado, fidelizar clientes e alcançar a independência financeira.</p>
