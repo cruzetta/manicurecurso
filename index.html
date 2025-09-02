@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso Manicure Expert - Marcella Vieira</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS Reset & Variaveis de Design --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #D4AF37; /* Dourado para destaque */
+            --secondary-color: #F9F4F0; /* Bege/Nude claro para fundos */
+            --text-color: #333333; /* Charcoal para leitura */
+            --dark-bg: #1A1A1A; /* Fundo escuro para contraste */
+            --action-color: #4CAF50; /* Verde para o botão de compra principal */
+            --white: #FFFFFF;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+        }
+
+        /* --- Estilos Gerais --- */
+        body {
+            font-family: var(--font-body);
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: var(--white);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            margin-bottom: 20px;
+            color: var(--dark-bg);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-color);
+            margin: 15px auto 0;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        /* --- Botões (CTA) --- */
+        .btn {
+            display: inline-block;
+            padding: 15px 45px;
+            background-color: var(--primary-color);
+            color: var(--dark-bg);
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 700;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn:hover {
+            background-color: #b8942e;
+            transform: translateY(-3px);
+        }
+
+        .btn-action {
+             background-color: var(--action-color);
+             color: var(--white);
+             box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn-action:hover {
+            background-color: #45a049;
+            transform: translateY(-3px);
+        }
+
+        /* --- Header & Navegação --- */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--dark-bg);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* --- Hero Section (Promessa) --- */
+        #hero {
+            /* ATENÇÃO: Substitua a URL pela sua imagem profissional de alta qualidade */
+            background: url('https://images.unsplash.com/photo-1600375009998-605564789b37?q=80&w=2070&auto=format&fit=crop') center center/cover no-repeat;
+            color: var(--white);
+            text-align: center;
+            padding: 150px 0;
+            position: relative;
+        }
+
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.65); /* Overlay escuro para legibilidade */
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        #hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--white);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        #hero h1 .highlight {
+            color: var(--primary-color);
+        }
+
+        #hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        /* --- Seção Credenciais (Autoridade Imediata) --- */
+        #credentials {
+            background-color: var(--dark-bg);
+            padding: 30px 0;
+            color: var(--white);
+        }
+        .credentials-grid {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        .credential-item {
+            text-align: center;
+            padding: 10px 20px;
+        }
+        .credential-item h3 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        .credential-item p {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+
+        /* --- Seção Sobre a Instrutora (Autoridade Detalhada) --- */
+        #sobre {
+            background-color: var(--white);
+        }
+        .about-grid {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .about-image img {
+            max-width: 450px;
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 15px 15px 0px var(--secondary-color);
+        }
+
+        .about-text h3 {
+            font-size: 2.2rem;
+            color: var(--dark-bg);
+            text-align: left;
+        }
+
+        .about-text blockquote {
+            background-color: var(--secondary-color);
+            padding: 20px;
+            border-left: 4px solid var(--primary-color);
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        /* --- Seção Conteúdo do Curso (A Oferta) --- */
+        #conteudo {
+             background-color: var(--secondary-color);
+        }
+        .curriculum-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .module {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .module:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.1);
+        }
+
+        .module h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .module ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+
+        .module ul li {
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .module ul li::before {
+            content: '✓';
+            color: var(--primary-color);
+            position: absolute;
+            left: -20px;
+            font-weight: bold;
+        }
+
+        /* --- Seção Bônus (Valor Adicionado) --- */
+        #bonus {
+            background-color: var(--dark-bg);
+            color: var(--white);
+        }
+
+        #bonus h2 {
+            color: var(--white);
+        }
+
+        .bonus-grid {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .bonus-item {
+            text-align: center;
+            max-width: 280px;
+            background-color: #333;
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid var(--primary-color);
+        }
+
+        .bonus-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .bonus-item h3 {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+        }
+
+        /* --- Seção Depoimentos (Prova Social) --- */
+        #depoimentos {
+             background-color: var(--white);
+        }
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .testimonial {
+            background-color: var(--secondary-color);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .testimonial p {
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .ratings {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .testimonial img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+            object-fit: cover;
+        }
+
+        .testimonial-name {
+            font-weight: bold;
+            display: block;
+        }
+
+        /* --- Seção Inscrição (CTA Final) --- */
+        #inscricao {
+            text-align: center;
+            background-color: var(--secondary-color);
+        }
+
+        .investment-box {
+            background-color: var(--white);
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 50px auto 0;
+            border: 2px solid var(--primary-color);
+        }
+
+        .price {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: var(--dark-bg);
+            margin-bottom: 10px;
+            font-family: var(--font-heading);
+        }
+
+        .details {
+            margin-bottom: 30px;
+            color: #666;
+        }
+
+        /* --- Garantia (Redução de Risco) --- */
+        .guarantee {
+            margin-top: 40px;
+            font-size: 0.9rem;
+            color: #333;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+        
+        .guarantee-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+        }
+
+        /* --- FAQ (Quebra de Objeções) --- */
+        #faq {
+            background-color: var(--white);
+        }
+        .faq-container {
+            max-width: 800px;
+            margin: 50px auto 0;
+        }
+        .faq-item {
+            background-color: var(--white);
+            margin-bottom: 15px;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 3px solid var(--secondary-color);
+        }
+        .faq-question {
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            color: var(--dark-bg);
+        }
+        .faq-answer {
+           color: #666;
+        }
+
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--dark-bg);
+            color: var(--white);
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+            opacity: 0.8;
+        }
+
+        /* --- Responsividade --- */
+        @media (max-width: 992px) {
+            .about-grid {
+                flex-direction: column;
+                text-align: center;
+            }
+            .about-image img {
+                max-width: 350px;
+                box-shadow: none; /* Remove a sombra estilizada no mobile */
+            }
+             .about-text h3 {
+                 text-align: center;
+             }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem !important;
+            }
+            h2 {
+                font-size: 2rem;
+            }
+            .nav-links {
+                display: none; /* Em um site real, isso seria um menu hamburguer. Para LP, focamos na conversão. */
+            }
+            
+            #hero {
+                padding: 100px 0;
+            }
+
+            .credential-item h3 {
+                font-size: 2rem;
+            }
+            
+            .investment-box {
+                padding: 30px;
+            }
+            .price {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Marcella Vieira</div>
+                <ul class="nav-links">
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#conteudo">Conteúdo</a></li>
+                    <li><a href="#depoimentos">Depoimentos</a></li>
+                    <li><a href="#inscricao">Inscrever-se</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="container hero-content">
+            <h1>Domine as Técnicas Avançadas e Torne-se uma <span class="highlight">Manicure Expert</span></h1>
+            <p>Transforme sua paixão em uma carreira altamente lucrativa. O curso online mais completo para quem deseja se destacar no mercado, fidelizar clientes e alcançar a independência financeira.</p>
+            <a href="https://pay.kiwify.com.br/1FkkHQ9?afid=vHtSAVvI" class="btn" target="_blank">QUERO ME TORNAR UMA EXPERT</a>
+        </div>
+    </section>
+
+    <section id="credentials">
+        <div class="container credentials-grid">
+            <div class="credential-item">
+                <h3>+13 Anos</h3>
+                <p>de Experiência no Mercado</p>
+            </div>
+            <div class="credential-item">
+                 <h3>R$50mil+</h3>
+                <p>Investidos em Formação</p>
+            </div>
+            <div class="credential-item">
+                <h3>+5.000</h3>
+                <p>Alunas Capacitadas (Exemplo)</p>
+            </div>
+            <div class="credential-item">
+                <h3>★★★★★</h3>
+                <p>Avaliação Máxima das Alunas</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=600&h=700&fit=crop" alt="Foto Profissional Marcella Vieira">
+                </div>
+                <div class="about-text">
+                    <h3>Conheça Sua Mentora, Marcella Vieira</h3>
+                    <p>Com mais de 13 anos de trajetória no mundo da manicure e nail art, eu sei exatamente quais os desafios que você enfrenta para se destacar e ser valorizada.</p>
+                    <p>Reconhecida por minha didática eficiente e prática, já capacitei milhares de alunas a transformarem talento bruto em carreiras sólidas e lucrativas. Meu objetivo não é apenas ensinar técnicas; é formar profissionais de sucesso.</p>
+                    <blockquote>
+                        "Após investir mais de R$ 50 mil em conhecimento e aprender com os melhores do mercado, desenvolvi o Método Expert: um caminho que elimina erros comuns, encurta o tempo de aprendizado e garante um acabamento diferenciado desde o início."
+                    </blockquote>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="conteudo">
+        <div class="container">
+            <h2>O Que Você Vai Dominar no Manicure Expert</h2>
+            <p style="text-align: center; margin-bottom: 50px;">Uma formação completa, do básico ao avançado, com suporte direto da instrutora e comunidade ativa.</p>
+
+            <div class="curriculum-grid">
+                <div class="module">
+                    <h3>Módulo 1: Fundamentos e Biossegurança</h3>
+                    <ul>
+                        <li>Anatomia das unhas e doenças comuns</li>
+                        <li>Esterilização e higiene profissional (Protocolos avançados)</li>
+                        <li>Montagem do espaço de trabalho ideal</li>
+                        <li>Materiais essenciais e fornecedores confiáveis</li>
+                    </ul>
+                </div>
+                <div class="module">
+                    <h3>Módulo 2: Técnicas de Cuticulagem Refinada</h3>
+                    <ul>
+                        <li>Cuticulagem tradicional (alicate) sem cortes</li>
+                        <li>Técnica combinada (broca e alicate)</li>
+                        <li>Uso correto e seguro de brocas e motores</li>
+                        <li>Alinhamento de lâmina para um acabamento perfeito</li>
+                    </ul>
+                </div>
+                <div class="module">
+                    <h3>Módulo 3: Esmaltação Perfeita e Duradoura</h3>
+                    <ul>
+                        <li>Preparação profissional da unha natural</li>
+                        <li>Técnicas de esmaltação sem manchas ou borrões</li>
+                        <li>Esmaltação em Gel de longa duração</li>
+                        <li>Francesinha clássica, reversa e variações</li>
+                    </ul>
+                </div>
+                <div class="module">
+                    <h3>Módulo 4: Introdução ao Alongamento (Fibra de Vidro)</h3>
+                    <ul>
+                        <li>Introdução aos tipos de alongamento modernos</li>
+                        <li>Aplicação correta e segura da Fibra de Vidro</li>
+                        <li>Controle de produto e curvatura C natural</li>
+                        <li>Lixamento técnico e acabamento slim</li>
+                    </ul>
+                </div>
+                <div class="module">
+                    <h3>Módulo 5: Gestão de Clientes e Fidelização</h3>
+                    <ul>
+                        <li>Como criar uma experiência premium para a cliente</li>
+                        <li>Estratégias de organização da agenda eficiente</li>
+                        <li>Técnicas de precificação do seu serviço</li>
+                        <li>Programas de fidelidade que funcionam</li>
+                    </ul>
+                </div>
+                <div class="module">
+                    <h3>Módulo 6: Marketing e Vendas para Manicures</h3>
+                    <ul>
+                        <li>Criando um portfólio atraente (Fotos que vendem)</li>
+                        <li>Maximizando sua presença no Instagram e redes sociais</li>
+                        <li>Estratégias eficazes para atrair novas clientes</li>
+                        <li>Posicionamento de marca no mercado local</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 60px;">
+                <a href="https://pay.kiwify.com.br/1FkkHQ9?afid=vHtSAVvI" class="btn" target="_blank">ACESSAR O CURSO COMPLETO AGORA</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="bonus">
+        <div class="container">
+            <h2>Bônus Exclusivos para Esta Turma</h2>
+            <div class="bonus-grid">
+                <div class="bonus-item">
+                    <div class="bonus-icon">💬</div>
+                    <h3>Comunidade VIP de Alunas</h3>
+                    <p>Acesso ao grupo exclusivo para troca de experiências, networking e suporte contínuo com outras profissionais.</p>
+                </div>
+                <div class="bonus-item">
+                    <div class="bonus-icon">📸</div>
+                    <h3>Workshop de Fotografia com Celular</h3>
+                    <p>Aprenda técnicas profissionais para tirar fotos incríveis das suas unhas, atraindo mais clientes nas redes sociais.</p>
+                </div>
+                <div class="bonus-item">
+                   <div class="bonus-icon">💰</div>
+                    <h3>Ebook: Gestão Financeira Descomplicada</h3>
+                    <p>Planilhas e guias práticos para organizar as finanças do seu negócio desde o primeiro dia e maximizar seus lucros.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="depoimentos">
+        <div class="container">
+            <h2>O Que Nossas Alunas Estão Dizendo</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial">
+                    <div class="ratings">★★★★★</div>
+                    <p>"O curso Manicure Expert transformou minha paixão em carreira! As aulas são super detalhadas e o suporte da Marcella é incrível. Em 3 meses, dobrei minha clientela. Recomendo demais!"</p>
+                    <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Ana Silva">
+                    <span class="testimonial-name">Ana Silva</span>
+                </div>
+                <div class="testimonial">
+                    <div class="ratings">★★★★★</div>
+                    <p>"Eu já trabalhava como manicure há 5 anos, mas sentia que faltava técnica. O módulo de cuticulagem refinada mudou meu jogo. Minhas clientes notaram a diferença imediatamente. Valeu cada centavo!"</p>
+                    <img src="https://randomuser.me/api/portraits/women/78.jpg" alt="Beatriz Souza">
+                    <span class="testimonial-name">Beatriz Souza</span>
+                </div>
+                <div class="testimonial">
+                    <div class="ratings">★★★★★</div>
+                    <p>"O que mais gostei foi o módulo de Marketing e Gestão. Aprendi a precificar meu trabalho e a usar o Instagram para atrair clientes de alto padrão. Minha agenda está sempre cheia agora."</p>
+                    <img src="https://randomuser.me/api/portraits/women/88.jpg" alt="Carla Mendes">
+                    <span class="testimonial-name">Carla Mendes</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="inscricao">
+        <div class="container">
+            <h2>Transforme Sua Carreira Agora</h2>
+            <p>Acesso imediato ao curso completo, bônus exclusivos e comunidade VIP.</p>
+
+            <div class="investment-box">
+                <h3>Investimento no Seu Futuro</h3>
+                <div class="price">R$ 297,00</div>
+                <div class="details">ou apenas 12x de R$ 29,82 no cartão</div>
+                
+                <a href="https://pay.kiwify.com.br/1FkkHQ9?afid=vHtSAVvI" class="btn btn-action" style="width: 100%; margin-top: 20px;" target="_blank">SIM! QUERO COMEÇAR AGORA</a>
+                
+                <div class="guarantee">
+                    <div class="guarantee-icon">🛡️</div>
+                    <p><strong>Garantia Incondicional de 7 Dias</strong></p>
+                    <p>Você tem 7 dias para experimentar o curso sem riscos. Se por qualquer motivo não ficar satisfeita, basta enviar um e-mail e devolveremos 100% do seu investimento.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq">
+        <div class="container">
+            <h2>Perguntas Frequentes</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">O curso serve para iniciantes?</div>
+                    <div class="faq-answer">Sim! O curso vai do básico ao avançado, sendo ideal tanto para quem nunca pegou em um alicate quanto para profissionais que buscam aprimoramento técnico e de gestão.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Por quanto tempo terei acesso ao curso?</div>
+                    <div class="faq-answer">O acesso ao curso é vitalício. Você pode assistir às aulas quando e quantas vezes quiser, incluindo todas as futuras atualizações e novas aulas que forem adicionadas.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">O curso possui certificado de conclusão?</div>
+                    <div class="faq-answer">Sim. Após a conclusão de todas as aulas, você receberá automaticamente um certificado profissional de conclusão do Curso Manicure Expert.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Como funciona o suporte às alunas?</div>
+                    <div class="faq-answer">Você terá suporte direto para dúvidas técnicas com a instrutora Marcella Vieira através da plataforma do curso e também acesso à Comunidade VIP de alunas para troca de experiências.</div>
+                </div>
+                 <div class="faq-item">
+                    <div class="faq-question">Quais são as formas de pagamento?</div>
+                    <div class="faq-answer">Você pode pagar à vista via PIX ou Boleto Bancário, ou parcelar em até 12x no Cartão de Crédito. A plataforma de pagamento (Kiwify) é 100% segura.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>Curso Marcella Vieira - Manicure Expert © 2025. Todos os direitos reservados.</p>
+            <p>Contato: suporte@marcellavieira.com | Política de Privacidade | Termos de Uso</p>
+        </div>
+    </footer>
+
+</body>
+</html>
